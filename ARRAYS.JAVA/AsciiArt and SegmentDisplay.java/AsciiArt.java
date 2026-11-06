@@ -1,4 +1,5 @@
 import java.util.Scanner;
+
 public class AsciiArt{
     public static void main(String [] args){
     

@@ -1,8 +1,15 @@
-import java.util.Scanner;
+
 import java.util.ArrayList;
+import java.util.Scanner;
+
 public class CreditCardValidatorMethods{
+
+
     public static String getTypeOfCreditCard(int[] numbers){
-    
+        System.out.println();
+
+
+
         if (numbers[0]  == 4){
             return "Visa Card ";
         }
@@ -21,7 +28,7 @@ public class CreditCardValidatorMethods{
         
     }
     public static int getLengthOfCreditCard(int[] numbers){
-        int length = numbers.size();
+        int length = numbers.length;
         return length;
     }
     public static void main(String [] args){
@@ -32,18 +39,18 @@ public class CreditCardValidatorMethods{
         Scanner inputCollector = new Scanner(System.in);
         
         System.out.println("Enter Digit:");
-        int userInput = inputCollector.nextLine();
+        String userInput = inputCollector.nextLine();
         
-        for (int ){
-            int converter = Integer.parseInt(numbers);
-            cardNumber.add(converter);
-        }
+//        for (int ){
+//
+//            cardNumber.add(Integer.parseInt(converter);
+//        }
         
-        String typeConfirmation = getTypeOfCreditCard(cardNumber);
-        int cardLength   =  getLengthOfCreditCard(cardNumber);
-    
-    
-    
+//        String typeConfirmation = getTypeOfCreditCard(cardNumber);
+//        int cardLength   =  getLengthOfCreditCard(cardNumber);
+//
+//
+//
     
     
     }
