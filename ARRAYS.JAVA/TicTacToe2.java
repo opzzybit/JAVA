@@ -39,21 +39,21 @@ public class TicTacToe2 {
                 }
 
                 int row = (choice - 1) / 3;
-                int col = (choice - 1) % 3;
+                int column = (choice - 1) % 3;
 
-                if (board[row][col] == 'X' || board[row][col] == 'O') {
+                if (board[row][column] == 'X' || board[row][column] == 'O') {
                     System.out.println("Error: That spot is already taken! Try again.");
                     continue;
                 }
 
-                board[row][col] = currentPlayer;
+                board[row][column] = currentPlayer;
                 moves++;
 
-                for (int i = 0; i < 3; i++) {
-                    if (board[i][0] == currentPlayer && board[i][1] == currentPlayer && board[i][2] == currentPlayer) {
+                for (int index = 0; index < 3; index++) {
+                    if (board[index][0] == currentPlayer && board[index][1] == currentPlayer && board[index][2] == currentPlayer) {
                         hasWon = true;
                     }
-                    if (board[0][i] == currentPlayer && board[1][i] == currentPlayer && board[2][i] == currentPlayer) {
+                    if (board[0][index] == currentPlayer && board[1][index] == currentPlayer && board[2][index] == currentPlayer) {
                         hasWon = true;
                     }
                 }
@@ -66,15 +66,15 @@ public class TicTacToe2 {
                 }
 
                 if (hasWon) {
-                    for (int r = 0; r < board.length; r++) {
-                        for (int c = 0; c < board[r].length; c++) {
-                            System.out.print(" " + board[r][c] + " ");
-                            if (c < 2) {
+                    for (int boardRow = 0; boardRow < board.length; boardRow++) {
+                        for (int boardColumn = 0; boardColumn < board[boardRow].length; boardColumn++) {
+                            System.out.print(" " + board[boardRow][boardColumn] + " ");
+                            if (boardColumn < 2) {
                                 System.out.print("|");
                             }
                         }
                         System.out.println();
-                        if (r < 2) {
+                        if (boardRow < 2) {
                             System.out.println("---+---+---");
                         }
                     }
@@ -94,11 +94,11 @@ public class TicTacToe2 {
             }
 
             System.out.print("Do you want to play again? (yes/no): ");
-            playAgain = input.nextLine();
+            playAgain = input.next();
 
             while (!playAgain.equals("yes") && !playAgain.equals("no")) {
                 System.out.print("Invalid! Please type yes or no: ");
-                playAgain = input.nextLine();
+                playAgain = input.next();
             }
 
         } while (playAgain.equals("yes"));
