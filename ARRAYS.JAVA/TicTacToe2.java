@@ -94,14 +94,15 @@ public class TicTacToe2 {
             }
 
             System.out.print("Do you want to play again? (yes/no): ");
-            playAgain = input.next();
+            playAgain = input.nextLine();
 
             while (!playAgain.equals("yes") && !playAgain.equals("no")) {
                 System.out.print("Invalid! Please type yes or no: ");
-                playAgain = input.next();
+                playAgain = input.nextLine();
             }
 
-        } while (playAgain.equals("yes"));
+        } 
+        while (playAgain.equals("yes"));
 
         System.out.println("Thanks for playing!");
     }
