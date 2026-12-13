@@ -5,10 +5,10 @@ import java.util.Scanner;
      public static void main (String [] args ){
 
    Scanner inputCollector = new Scanner (System.in);
-  int counter;
+ 
  int[] array  = new int[5];
  
- counter = 0;
+ int counter = 0;
  for(int number = 0; number < 5 ; number ++){
    counter += 1;
    System.out.println("Enter number " + counter);
@@ -18,9 +18,9 @@ import java.util.Scanner;
    System.out.println();
 }    
  System.out.println("ARRAY OUTPUT");
-for (int counter = 0;counter < 5; counter++){
+for (int count = 0;count < 5; count++){
   
-  System.out.println(array[counter]);
+  System.out.println(array[count]);
    
 }
 System.out.println();
