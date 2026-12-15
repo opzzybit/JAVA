@@ -1,0 +1,207 @@
+                                                  CHAPTER 4 THEORY QUESTION ANSWERS
+
+        [4.10]. Compare and contrast the "if" single-selection statement and the "while"
+                iteration statement.
+
+        Ans:    SIMILARITY: Both statements evaluate a boolean condition (true or false)
+                to decide whether a body statement or block will execute.
+
+                DIFFERENCE: The "if" statement is a selection statement that executes its
+                body at most once if the condition is true, then moves on. The "while"
+                statement is an iteration statement that repeats its body as long as the
+                condition remains true, stopping only when the condition becomes false.
+
+
+        [4.11]. Explain what happens when a Java program attempts to divide one integer by
+                another. What happens to the fractional part of the calculation? How can
+                you avoid that outcome?
+
+        Ans:    When Java divides one integer by another (such as 7 / 2), it performs
+                integer division and produces an integer result.
+
+                Any fractional part of the calculation is truncated (discarded), not
+                rounded—so 7 / 2 evaluates to 3.
+
+                To avoid this outcome, use a unary cast operator to cast at least one
+                operand to double (for example, (double) 7 / 2), which produces 3.5.
+
+
+        [4.12]. Describe the two ways in which control statements can be combined.
+
+        Ans:    1. Control-statement stacking: Connecting control statements in sequence
+                   by placing the exit point of one statement directly before the entry
+                   point of the next statement.
+
+                2. Control-statement nesting: Placing one control statement inside the
+                   body of another control statement (such as an if...else inside a
+                   while loop).
+
+
+        [4.13]. What type of repetition would be appropriate for calculating the sum of
+                the first 100 positive integers? What type of repetition would be
+                appropriate for calculating the sum of an arbitrary number of positive
+                integers? Briefly describe how each of these repetitions could be
+                implemented.
+
+        Ans:    1. Sum of the first 100 positive integers:
+                   Use counter-controlled iteration because the exact number of
+                   repetitions (100) is known in advance. Initialize a counter to 1 and
+                   total to 0, loop while counter <= 100, add counter to total, and
+                   increment counter by 1 on each pass.
+
+                2. Sum of an arbitrary number of positive integers:
+                   Use sentinel-controlled iteration because the number of inputs is
+                   unknown beforehand. Prompt the user to enter positive integers and
+                   use a special sentinel value (such as -1) that terminates the loop
+                   when entered.
+
+
+        [4.14]. If it is incremented by 1, what is the difference between preincrementing
+                and postincrementing a variable?
+
+        Ans:    When used alone as a complete statement (++x; or x++;), both simply add
+                1 to the variable with no difference.
+
+                When used inside a larger expression, preincrementing (++x) adds 1 to x
+                first and then uses the new value in the expression. Postincrementing
+                (x++) uses the current value of x in the expression first, and then adds
+                1 to x.
+
+
+        [4.15]. Identify and correct the errors in each of the following:
+
+        Ans:    a. Error: There is a semicolon after if (age >= 65); which creates an
+                   empty if body and detaches the else, and the closing quotation mark
+                   in System.out.println("Age is less than 65)"; is outside the
+                   parenthesis.
+                   Correction: Remove the semicolon after the if condition and move the
+                   closing quote inside the parenthesis: System.out.println("Age is less
+                   than 65");
+
+                b. Error: Local variable total is not initialized before being used in
+                   total += x;, causing a compilation error.
+                   Correction: Initialize total to 0 (int x = 1, total = 0;).
+
+                c. Error: Missing braces {} around the while loop body places ++x;
+                   outside the loop, causing an infinite loop when x <= 100.
+                   Correction: Enclose both total += x; and ++x; inside braces {}.
+
+                d. Error: Missing closing brace } for the while block, and ++y;
+                   increments y away from 0 instead of decrementing toward 0 (causing
+                   an infinite loop when y > 0).
+                   Correction: Change ++y; to --y; and add the closing brace } for the
+                   while loop.
+
+
+        [4.16]. What does the following program (Mystery.java) print?
+
+        Ans:    1
+                4
+                9
+                16
+                25
+                36
+                49
+                64
+                81
+                100
+                Total is 385
+
+
+        [4.25]. What does the following program (Mystery2.java) print?
+
+        Ans:    ****
+                ++++++++
+                ****
+                ++++++++
+                ****
+                ++++++++
+                ****
+                ++++++++
+                ****
+                ++++++++
+
+
+        [4.26]. What does the following program (Mystery3.java) print?
+
+        Ans:    <<<<<<<<<<
+                >>>>>>>>>>
+                <<<<<<<<<<
+                >>>>>>>>>>
+                <<<<<<<<<<
+                >>>>>>>>>>
+                <<<<<<<<<<
+                >>>>>>>>>>
+                <<<<<<<<<<
+                >>>>>>>>>>
+
+
+        [4.27]. (Dangling-else Problem) Determine the output for each of the given sets
+                of code when x is 9 and y is 11 and when x is 11 and y is 9.
+
+        Ans:    a. When x = 9 and y = 11:
+                   *****
+                   $$$$$
+
+                   When x = 11 and y = 9:
+                   $$$$$
+
+                b. When x = 9 and y = 11:
+                   *****
+
+                   When x = 11 and y = 9:
+                   #####
+                   $$$$$
+
+
+        [4.28]. (Another Dangling-else Problem) Modify the given code to produce the
+                output shown for x = 5, y = 8 and x = 5, y = 7.
+
+        Ans:    a. Assuming x = 5 and y = 8, produces @@@@@, $$$$$, &&&&&:
+                   if (y == 8) {
+                      if (x == 5) {
+                         System.out.println("@@@@@");
+                      }
+                   }
+                   else {
+                      System.out.println("#####");
+                   }
+                   System.out.println("$$$$$");
+                   System.out.println("&&&&&");
+
+                b. Assuming x = 5 and y = 8, produces @@@@@:
+                   if (y == 8) {
+                      if (x == 5) {
+                         System.out.println("@@@@@");
+                      }
+                   }
+                   else {
+                      System.out.println("#####");
+                      System.out.println("$$$$$");
+                      System.out.println("&&&&&");
+                   }
+
+                c. Assuming x = 5 and y = 8, produces @@@@@ and &&&&&:
+                   if (y == 8) {
+                      if (x == 5) {
+                         System.out.println("@@@@@");
+                      }
+                   }
+                   else {
+                      System.out.println("#####");
+                      System.out.println("$$$$$");
+                   }
+                   System.out.println("&&&&&");
+
+                d. Assuming x = 5 and y = 7, produces #####, $$$$$, &&&&&:
+                   if (y == 8) {
+                      if (x == 5) {
+                         System.out.println("@@@@@");
+                      }
+                   }
+                   else {
+                      System.out.println("#####");
+                      System.out.println("$$$$$");
+                      System.out.println("&&&&&");
+                   }
+

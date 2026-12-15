@@ -1,0 +1,120 @@
+                                                  CHAPTER 5 THEORY QUESTION ANSWERS
+
+        [5.5].  Describe the four basic elements of counter-controlled iteration.
+
+        Ans:    1. Control variable (loop counter).
+                2. Initial value of the control variable.
+                3. Increment (or decrement) by which the control variable is modified
+                   each time through the loop.
+                4. Loop-continuation condition that determines if looping should continue.
+
+
+        [5.6].  Compare and contrast the "while" and "for" iteration statements.
+
+        Ans:    SIMILARITY: Both "while" and "for" are entry-controlled iteration
+                statements that test their loop-continuation condition before executing
+                the loop body (so both can execute zero or more times), and both can be
+                used for counter-controlled iteration.
+
+                DIFFERENCE: The "for" statement puts all four elements of counter-controlled
+                iteration (initialization, loop-continuation condition, and increment)
+                together in its header, making it best suited for counter-controlled loops.
+                The "while" statement tests only the condition in its header and is
+                commonly used for sentinel-controlled iteration when the number of
+                repetitions is not known in advance.
+
+
+        [5.7].  If you need to execute the body of a loop at least once, would it be
+                better to use a do-while loop or a while loop?
+
+        Ans:    It would be better to use a do...while loop rather than a while loop,
+                because a do...while loop tests its loop-continuation condition after
+                executing the loop body—guaranteeing the body executes at least once.
+
+
+        [5.8].  Compare and contrast the "break" and "continue" statements.
+
+        Ans:    SIMILARITY: Both "break" and "continue" alter the normal flow of control
+                inside iteration statements (while, for, and do...while).
+
+                DIFFERENCE: When executed inside a while, for, do...while, or switch
+                statement, the "break" statement immediately exits that statement and
+                transfers control to the first statement after it. When executed inside
+                a while, for, or do...while loop (not switch), the "continue" statement
+                skips the remaining statements in the current loop body and proceeds
+                directly to the next iteration of the loop.
+
+
+        [5.9].  Find the error(s) in each of the following segments of code:
+
+        Ans:    a. Error: "For" is capitalized (must be lowercase "for"), commas are used
+                   instead of semicolons in the for header, and i++ increments away from 1
+                   instead of decrementing (i--), creating an infinite loop.
+                   Correction: for (int i = 100; i >= 1; i--)
+
+                b. Error: The switch statement is missing break; statements at the end of
+                   each case, causing case 0 to fall through into case 1.
+                   Correction: Add break; at the end of both case 0 and case 1.
+
+                c. Error: The loop increments i by 2 (i += 2) instead of decrementing
+                   (i -= 2) while counting down from 19 to 1, causing an infinite loop.
+                   Correction: Change i += 2 to i -= 2.
+
+                d. Error: "While" is capitalized (must be lowercase "while"), and the
+                   condition counter < 100 stops at 98 instead of including 100.
+                   Correction: Change While to while and use counter <= 100.
+
+
+        [5.10]. What does the following program (Printing.java) print?
+
+        Ans:    @@@@@
+                @@@@@
+                @@@@@
+                @@@@@
+                @@@@@
+                @@@@@
+                @@@@@
+                @@@@@
+                @@@@@
+                @@@@@
+
+
+        [5.19]. Assume that i = 1, j = 2, k = 3 and m = 2. What does each of the
+                following statements print?
+
+        Ans:    a. true
+                b. false
+                c. true
+                d. false
+                e. true
+                f. false
+                g. false
+
+
+        [5.27]. What does the following program segment do?
+
+        Ans:    It prints three blocks of 3 rows by 4 columns of asterisks (*), with
+                each block separated by a blank line:
+
+                ****
+                ****
+                ****
+
+                ****
+                ****
+                ****
+
+                ****
+                ****
+                ****
+
+
+        [5.28]. Describe in general how you would remove any continue statement from a
+                loop in a program and replace it with some structured equivalent.
+
+        Ans:    Place all statements that follow the continue statement inside an
+                if...else (or single-selection if) statement that executes only when
+                the negation (opposite) of the continue condition is true. That way,
+                when the original continue condition is true, the remaining statements
+                in the loop body are skipped naturally without using continue.
+
